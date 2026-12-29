@@ -8,7 +8,7 @@ import re
 import unicodedata
 from dateutil import tz
 import numpy as np
-from arxiv import Search, SortCriterion, SortOrder
+from arxiv import Client, Search, SortCriterion
 import jinja2
 
 env = jinja2.Environment(
@@ -119,7 +119,7 @@ def scrapeArxiv(members, people):
     # parse the search results and put into a dataframe
     post = []
     nGood = 0
-    for r in s.results():
+    for r in Client().results(s):
 
         authors = [a.name for a in r.authors]
         
